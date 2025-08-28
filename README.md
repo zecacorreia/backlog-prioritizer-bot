@@ -1,13 +1,11 @@
-# ScrumBot - Scrum Master Virtual com IA
+# 📖 Gerador de User Stories com IA
 
-🤖 **ScrumBot** é um chatbot que simula o papel de um **Scrum Master** usando IA local via **Ollama + Llama 3**.  
+🤖 **Gerador de User Stories** é um chatbot que transforma **descrições em linguagem natural** em **User Stories no formato ágil** usando **Ollama + Llama 3**.  
 
 Ele pode:  
-
-- Conduzir **Daily Scrum** (perguntar sobre progresso, plano do dia e impedimentos)  
-- Dar **feedback sobre User Stories** (clareza, critérios de aceite, granularidade)  
-- Sugerir **melhorias no processo ágil do time**  
-- Revisar **backlog de User Stories** automaticamente  
+- Converter **funcionalidades descritas em linguagem natural** em User Stories  
+- Formatar no padrão: Como [persona], quero [funcionalidade], para [benefício].
+- Sugerir **critérios de aceitação** automaticamente para cada história  
 
 ---
 
@@ -24,8 +22,8 @@ Ele pode:
 1. Clone este repositório:
 
 ```bash
-git clone https://github.com/zecacorreia/scrum-bot.git
-cd scrum-bot
+git clone https://github.com/zecacorreia/user-story-generator.git
+cd user-story-generator
 ```
 
 2. Instale as dependências:
@@ -46,7 +44,7 @@ ollama run llama3.1
 O bot se conecta à API local do Ollama (127.0.0.1:11434).
 Não é necessário criar .env ou inserir chave de API.
 
-Se estiver usando outra porta, ajuste no arquivo scrumBot.js:
+Se estiver usando outra porta, ajuste no arquivo storyBot.js:
 ```js
 const API_URL = "http://127.0.0.1:11434/api/chat";
 ```
@@ -57,62 +55,49 @@ const API_URL = "http://127.0.0.1:11434/api/chat";
 
 No terminal, rode:
 ```bash
-node scrumBot.js
+node storyBot.js
 ```
 
 Você verá:
 ```bash
-🤖 ScrumBot iniciado! (digite 'sair' para encerrar)
+🤖 Gerador de User Stories iniciado! (digite 'sair' para encerrar)
 ```
 
-#### Funcionalidades Automáticas
+#### Exemplos de interação
 
-- Daily Scrum automático: Ao iniciar, o bot pergunta:
-  *“O que você fez ontem? O que fará hoje? Algum impedimento?”*
-- Review de backlog: O bot lê o arquivo backlog.txt (uma User Story por linha) e gera feedback para cada item automaticamente.
+```
+Você: Quero uma funcionalidade para acompanhar entregas em tempo real.
+Bot: 
+User Story: Como cliente, quero acompanhar minhas entregas em tempo real, para saber exatamente onde meu pedido está.
 
-#### Interação manual
-
-Após as etapas automáticas, você pode digitar mensagens livremente:
-
-```markfile
-Você: Quero iniciar a daily
-ScrumBot: O que você fez ontem? O que vai fazer hoje? Algum impedimento?
-
-Você: User Story: Como cliente, quero rastrear meu pedido para saber onde ele está.
-ScrumBot: A história está clara. Sugestão: adicione critérios de aceite como "exibir status atualizado a cada 5 minutos".
-
-Você: sair
-ScrumBot: Até mais! 👋
+Critérios de Aceitação:
+- O sistema deve mostrar a localização atualizada a cada 5 minutos
+- Deve exibir o status: "Saiu para entrega", "Em trânsito", "Entregue"
+- Notificar o cliente em caso de atraso
 ```
 
----
+```
+Você: O usuário deve poder recuperar senha por e-mail.
+Bot:
+User Story: Como usuário, quero redefinir minha senha por e-mail, para recuperar acesso à minha conta.
 
-### 📄 Arquivo de backlog (backlog.txt)
+Critérios de Aceitação:
+- O sistema deve enviar um link de redefinição para o e-mail cadastrado
+- O link deve expirar em 1 hora
+- A nova senha deve ter no mínimo 8 caracteres
 
-Cada linha do arquivo representa uma User Story.
+```
 
-Formato recomendado:
-```
-Como [tipo de usuário], quero [ação/funcionalidade], para [benefício/objetivo].
-```
-Exemplo de backlog.txt:
-```
-Como cliente, quero rastrear meu pedido para saber onde ele está.
-Como usuário, quero redefinir minha senha caso eu esqueça.
-Como administrador, quero gerar relatórios de vendas mensais.
-```
 ---
 
 ### ⚙️ Estrutura do Projeto
 ```bash
-scrum-bot/
+user-story-generator/
 │
-├─ scrumBot.js          # Código principal do bot
-├─ backlog.txt          # User Stories para review automático
-├─ package.json         # Dependências e scripts
-├─ package-lock.json    # Lockfile do npm
-└─ README.md            # Este arquivo
+├─ storyBot.js        # Código principal do bot
+├─ package.json       # Dependências e scripts
+├─ package-lock.json  # Lockfile do npm
+└─ README.md          # Este arquivo
 ```
 
 ---

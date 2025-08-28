@@ -1,10 +1,10 @@
 {
-  "name": "scrum-bot",
+  "name": "user-story-generator",
   "version": "1.0.0",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node scrumBot.js",
+    "start": "node storyBot.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
