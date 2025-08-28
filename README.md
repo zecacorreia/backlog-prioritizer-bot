@@ -1,19 +1,20 @@
-# 📖 Gerador de User Stories com IA
+# 📊 Backlog Prioritizer com IA
 
-🤖 **Gerador de User Stories** é um chatbot que transforma **descrições em linguagem natural** em **User Stories no formato ágil** usando **Ollama + Llama 3**.  
+Este projeto usa **IA local com Ollama** para **priorizar automaticamente um backlog de funcionalidades**, aplicando técnicas como **MoSCoW** ou **WSJF**.  
 
-Ele pode:  
-- Converter **funcionalidades descritas em linguagem natural** em User Stories  
-- Formatar no padrão: Como [persona], quero [funcionalidade], para [benefício].
-- Sugerir **critérios de aceitação** automaticamente para cada história  
+Você fornece uma lista de funcionalidades (manual ou via arquivo `backlog.txt`) e define os critérios de priorização (ex.: valor de negócio, esforço, risco).  
+A IA organiza o backlog e sugere uma ordem de implementação.
 
 ---
 
-## 📦 Requisitos
+## ⚡ Requisitos
 
-- **Node.js** v18 ou superior  
-- **Ollama** instalado no seu computador (Windows/Mac/Linux)  
-- Modelo **Llama 3.1** baixado no Ollama (~5GB)  
+- [Node.js](https://nodejs.org/) instalado (v18+ recomendado)  
+- [Ollama](https://ollama.ai/) instalado e rodando localmente  
+- Modelo **llama3.1** baixado:
+```bash
+  ollama pull llama3.1
+```
 
 ---
 
@@ -22,8 +23,8 @@ Ele pode:
 1. Clone este repositório:
 
 ```bash
-git clone https://github.com/zecacorreia/user-story-generator.git
-cd user-story-generator
+git clone https://github.com/zecacorreia/backlog-prioritizer-bot.git
+cd backlog-prioritizer-bot
 ```
 
 2. Instale as dependências:
@@ -51,42 +52,68 @@ const API_URL = "http://127.0.0.1:11434/api/chat";
 
 ---
 
-### 🚀 Uso
+### 📝 Como usar
+1. Criar backlog.txt (opcional)
 
-No terminal, rode:
+Você pode criar um arquivo backlog.txt com suas funcionalidades, uma por linha:
+
+```
+Login social com Google
+Dashboard com métricas em tempo real
+Recuperação de senha
+Notificações push
+Exportar relatórios em PDF
+```
+> Caso não exista backlog.txt, o programa permitirá digitar as funcionalidades manualmente.
+
+---
+
+2. Rodar o programa
+
+No terminal:
 ```bash
-node storyBot.js
+node backlogPrioritizer.js
 ```
 
-Você verá:
+Se o Ollama estiver rodando, você verá:
 ```bash
-🤖 Gerador de User Stories iniciado! (digite 'sair' para encerrar)
+📊 Backlog Prioritizer iniciado!
+✅ Conexão com Ollama estabelecida!
+📂 Lendo backlog.txt...
+⚖️ Informe os critérios de priorização (ex: valor de negócio, esforço, risco):
 ```
 
-#### Exemplos de interação
+---
 
+3. Informar critérios
+
+Digite os critérios que você deseja usar, por exemplo:
 ```
-Você: Quero uma funcionalidade para acompanhar entregas em tempo real.
-Bot: 
-User Story: Como cliente, quero acompanhar minhas entregas em tempo real, para saber exatamente onde meu pedido está.
-
-Critérios de Aceitação:
-- O sistema deve mostrar a localização atualizada a cada 5 minutos
-- Deve exibir o status: "Saiu para entrega", "Em trânsito", "Entregue"
-- Notificar o cliente em caso de atraso
+valor de negócio, esforço, risco
 ```
 
-```
-Você: O usuário deve poder recuperar senha por e-mail.
-Bot:
-User Story: Como usuário, quero redefinir minha senha por e-mail, para recuperar acesso à minha conta.
+4. Resultado esperado
 
-Critérios de Aceitação:
-- O sistema deve enviar um link de redefinição para o e-mail cadastrado
-- O link deve expirar em 1 hora
-- A nova senha deve ter no mínimo 8 caracteres
-
+A IA retorna o backlog organizado. Exemplo:
 ```
+📌 Backlog Priorizado pela IA:
+
+1. Login social com Google (Must Have - alto valor, baixo esforço)
+2. Recuperação de senha (Must Have - essencial para segurança)
+3. Dashboard com métricas em tempo real (Should Have - alto valor, médio esforço)
+4. Exportar relatórios em PDF (Could Have - valor médio, esforço médio)
+5. Notificações push (Won’t Have - neste release, alto esforço e baixo valor imediato)
+```
+
+---
+
+### 🎯 Atividade sugerida
+
+Compare o backlog humano (sua ordem manual) com o backlog da IA.
+Discuta:
+- Quais diferenças surgiram?
+- A IA aplicou lógica coerente?
+- O que manteria ou mudaria?
 
 ---
 
@@ -94,9 +121,10 @@ Critérios de Aceitação:
 ```bash
 user-story-generator/
 │
-├─ storyBot.js        # Código principal do bot
+├─ backlogPrioritizer.js   # Script principal
 ├─ package.json       # Dependências e scripts
 ├─ package-lock.json  # Lockfile do npm
+├─ backlog.txt        # (opcional) Lista de funcionalidades
 └─ README.md          # Este arquivo
 ```
 
@@ -110,6 +138,13 @@ user-story-generator/
 const MODEL = "nome_do_modelo";
 ```
 - Salve backlog.txt em UTF-8 para suportar acentos e caracteres especiais
+
+---
+
+### 🚀 Possíveis Extensões
+- Exportar backlog priorizado em JSON ou CSV
+- Usar outros modelos no Ollama (ex.: mistral, phi)
+- Implementar front-end web simples para interação
 
 ---
 

@@ -1,0 +1,5 @@
+Login social com Google
+Dashboard com métricas em tempo real
+Recuperação de senha
+Notificações push
+Exportar relatórios em PDF
